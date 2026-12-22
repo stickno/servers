@@ -2047,7 +2047,7 @@ export function isExcludedPath(
   return excludePatterns.some((pattern) => {
     if (pattern.includes("*")) {
       return (
-        minimatch(relativePath, pattern, { dot: true }) ||
+        minimatch(relativePath, pattern, { dot: true, nocomment: true, nonegate: true }) ||
         (isDirectory &&
           pattern.endsWith("/**") &&
           minimatch(relativePath, pattern.slice(0, -"/**".length), {
@@ -2056,7 +2056,7 @@ export function isExcludedPath(
       );
     }
     return (
-      minimatch(relativePath, pattern, { dot: true }) ||
+      minimatch(relativePath, pattern, { dot: true, nocomment: true, nonegate: true }) ||
       minimatch(relativePath, `**/${pattern}`, { dot: true }) ||
       minimatch(relativePath, `**/${pattern}/**`, { dot: true })
     );
@@ -2127,7 +2127,7 @@ export async function searchFilesWithValidation(
 
       // Use glob matching for the search pattern. Outside the guarded block
       // below, so a pattern minimatch refuses (too long) fails the search.
-      const matched = minimatch(relativePath, pattern, { dot: true });
+      const matched = minimatch(relativePath, pattern, { dot: true, nocomment: true, nonegate: true });
 
       // Only validation is guarded: an entry refused by validatePath (outside
       // the allowed directories, a dangling link) is skipped silently. A
